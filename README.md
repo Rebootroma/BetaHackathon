@@ -21,11 +21,13 @@ quote-agent/
 
 ## Run (three terminals, all in `quote-agent/`)
 
-Node 24 is required (Node 25 is rejected by Chert). It is installed keg-only:
+Use Node 24. From the root of your checkout, install the locked dependencies
+and create your local configuration file if it does not exist:
 
 ```sh
-export PATH=/opt/homebrew/opt/node@24/bin:$PATH
-cd ~/Beta\ Fund\ Project/quote-agent
+cd quote-agent
+npm ci
+test -f .env.local || cp .env.example .env.local
 ```
 
 1. Fill `.env.local` (see table). Then:
